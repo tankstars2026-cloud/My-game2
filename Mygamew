@@ -1,0 +1,6 @@
+<canvas id="c" width="300" height="300" style="background:#000"></canvas>
+<script>
+let x=150,y=150,dx=10,dy=0,a=[{x,y}],f={x:80,y:80},ctx=c.getContext("2d");
+onkeydown=e=>({ArrowUp:[0,-10],ArrowDown:[0,10],ArrowLeft:[-10,0],ArrowRight:[10,0]}[e.key]&&([dx,dy]={ArrowUp:[0,-10],ArrowDown:[0,10],ArrowLeft:[-10,0],ArrowRight:[10,0]}[e.key]));
+setInterval(()=>{ctx.clearRect(0,0,300,300);x+=dx;y+=dy;if(x<0||y<0||x>290||y>290)return location.reload();a.unshift({x,y});x==f.x&&y==f.y?(f={x:~~(Math.random()*30)*10,y:~~(Math.random()*30)*10}):a.pop();ctx.fillStyle="red";ctx.fillRect(f.x,f.y,10,10);ctx.fillStyle="lime";a.forEach(p=>ctx.fillRect(p.x,p.y,10,10))},100);
+</script>
